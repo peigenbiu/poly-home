@@ -5,7 +5,7 @@ from homeassistant.const import Platform
 DOMAIN = "poly_local_login"
 
 # 与 manifest.json 保持一致，启动时打进日志，方便确认 HA 里跑的是哪版
-VERSION = "1.0.8_login"
+VERSION = "1.0.9_login"
 
 PLATFORMS = [Platform.CLIMATE, Platform.SWITCH, Platform.SENSOR, Platform.FAN]
 
