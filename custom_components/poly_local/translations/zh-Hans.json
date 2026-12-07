@@ -33,7 +33,7 @@
           "port": "MQTT 端口",
           "host_sn": "网关序列号 host_sn",
           "si": "设备标识 si",
-          "user_unique": "用户标识 unique",
+          "user_unique": "用户标识 user_unique",
           "token": "云端 token（可留空）"
         }
       }
