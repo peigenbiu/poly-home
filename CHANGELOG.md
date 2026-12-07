@@ -1,5 +1,12 @@
 # 更新日志
 
+## 1.0.9
+
+- **修正新风开机按钮报错**：调用 `fan.turn_on` 时报 `takes 1 to 2 positional arguments but 3 were given`。原因是 Home Assistant 按位置传参调用 `async_turn_on(percentage, preset_mode)`，而实体只声明了 `**kwargs`
+- **修正新风开机后马上被刷回「关」**：网关回读的状态不一定带全属性（新风的 `powerSwitch` 常缺席），整块替换会把刚下发的开机状态冲掉。改为与上一次已知属性合并，并记住自己下发的开关状态作为兜底
+- 回读日志带上设备号与完整属性，方便排查网关回读异常
+- 版本号升至 1.0.9
+
 ## 1.0.8
 
 - **新增登录式配置流程**：手机号 → 短信验证码 → 自动取回 `si`、`user_unique`、`token`、网关序列号，不再需要从 App 里手抄
