@@ -3,10 +3,9 @@
   "name": "保利智家",
   "codeowners": [],
   "config_flow": true,
-  "documentation": "https://github.com/sunpeizhong/poly-home",
+  "documentation": "https://github.com/peigenbiu/poly-home",
   "iot_class": "local_push",
-  "integration_type": "hub",
-  "issue_tracker": "https://github.com/sunpeizhong/poly-home/issues",
+  "issue_tracker": "https://github.com/peigenbiu/poly-home/issues",
   "requirements": [],
-  "version": "1.0.8"
+  "version": "1.0.9"
 }
