@@ -287,12 +287,18 @@ class PolyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
             raise UpdateFailed(str(err)) from err
 
         data: dict[int, dict[str, Any]] = {}
+        previous = self.data or {}
         for state in states:
             device_id = state.get("deviceId")
             if device_id is None:
                 continue
             merged = {**self._meta.get(device_id, {}), **state}
             merged.setdefault("properties", {})
+            # 网关的状态查询不一定带回所有属性（实测新风的 powerSwitch 常缺席），
+            # 整块替换会把刚下发的开机状态冲掉，所以和上一次已知属性合并。
+            prev_props = (previous.get(device_id) or {}).get("properties") or {}
+            merged["properties"] = {**prev_props, **merged["properties"]}
+            _LOGGER.debug("回读 %s 属性: %s", device_id, merged["properties"])
             data[device_id] = merged
 
         # 网关自己报的在线标志，只作为参考信息打印出来。
