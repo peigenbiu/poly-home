@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "保利智家 —— 手机号登录",
+        "description": "输入保利智家 App 绑定的手机号，点“提交”后会收到一条短信验证码。\n后面的 si、user_unique、token、网关序列号都由系统自动获取，不用手抄。\n网关地址留空会自动在局域网里找；找不到才需要手填。",
+        "data": {
+          "phone": "手机号",
+          "host": "网关地址（可留空，自动扫描）"
+        }
+      },
+      "code": {
+        "title": "输入短信验证码",
+        "description": "验证码已发送到 {phone}，请填入收到的数字。",
+        "data": {
+          "code": "验证码"
+        }
+      },
+      "home": {
+        "title": "选择家庭",
+        "description": "这个账号下有多个家庭，选一个要接入的。",
+        "data": {
+          "home": "家庭"
+        }
+      },
+      "host": {
+        "title": "填写网关地址",
+        "description": "自动扫描没找到网关。请在路由器后台查一下网关的局域网 IP 填进来，端口默认 24313。\n网关序列号已自动取得：{sn}",
+        "data": {
+          "host": "网关地址"
+        }
+      }
+    },
+    "error": {
+      "invalid_phone": "手机号格式不对，或者这个号没注册过保利智家",
+      "invalid_code": "验证码不对或已过期，重新获取一次",
+      "send_failed": "短信没发出去，云端接口暂时不通，稍后再试",
+      "cloud_error": "云端返回错误，稍后再试",
+      "no_home": "这个账号下没有家庭，确认 App 里已经绑定网关",
+      "cannot_connect": "连不上网关，检查地址、端口和是否同一局域网",
+      "invalid_auth": "网关拒绝登录，凭据不对",
+      "gateway_not_found": "自动扫描没有找到网关，请手填地址",
+      "unknown": "未知错误"
+    },
+    "abort": {
+      "already_configured": "这个网关已经添加过了",
+      "no_home": "这个账号下没有家庭",
+      "reauth_successful": "重新登录成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "保利智家",
+        "menu_options": {
+          "relogin": "手机号重新登录（token 失效时用这个）",
+          "manual": "手动修改地址与凭据"
+        }
+      },
+      "relogin": {
+        "title": "手机号重新登录",
+        "description": "输入手机号，重新收一条验证码。登录成功后 si / token / user_unique 会自动更新，集成会自动重连。",
+        "data": {
+          "phone": "手机号"
+        }
+      },
+      "relogin_code": {
+        "title": "输入短信验证码",
+        "description": "验证码已发送到 {phone}。",
+        "data": {
+          "code": "验证码"
+        }
+      },
+      "manual": {
+        "title": "手动修改网关凭据",
+        "description": "改了云端 token 后会自动重连，不需要重启。token 失效的表现是日志里出现「云端拒绝连接 rc=5」。",
+        "data": {
+          "host": "网关地址",
+          "port": "MQTT 端口",
+          "host_sn": "网关序列号 host_sn",
+          "si": "设备标识 si",
+          "user_unique": "用户标识 user_unique",
+          "token": "云端 token（可留空）"
+        }
+      }
+    },
+    "error": {
+      "invalid_phone": "手机号格式不对",
+      "invalid_code": "验证码不对或已过期",
+      "send_failed": "短信没发出去，云端接口暂时不通",
+      "cloud_error": "云端返回错误，稍后再试",
+      "cannot_connect": "连不上网关，检查地址、端口和是否同一局域网",
+      "invalid_auth": "网关拒绝登录，si 或 user_unique 不对",
+      "unknown": "未知错误"
+    }
+  }
+}

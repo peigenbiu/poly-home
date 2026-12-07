@@ -1,0 +1,11 @@
+refresh_states:
+  name: 立即刷新状态
+  description: 从本地网关重读一次全部设备状态。只读一次，不会开启轮询。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 留空则刷新所有保利智家配置项
+      example: 01HXXXXXXXXXXXXXXX
+      required: false
+      selector:
+        text:
