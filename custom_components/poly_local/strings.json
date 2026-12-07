@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "保利智家本地网关",
+        "description": "填写网关的局域网地址与账号凭据。凭据来自保利智家 App 的登录态，填错会提示认证失败。「云端 token」可留空，但留空时状态只能靠本地定时读，最多晚 60 秒。",
+        "data": {
+          "host": "网关地址",
+          "port": "MQTT 端口",
+          "host_sn": "网关序列号 host_sn",
+          "si": "设备标识 si",
+          "user_unique": "用户标识 user_unique",
+          "token": "云端 token（可留空）"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "连不上网关，检查地址、端口和是否同一局域网",
+      "invalid_auth": "网关拒绝登录，si 或 user_unique 不对",
+      "unknown": "未知错误"
+    },
+    "abort": {
+      "already_configured": "这个网关已经添加过了"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "修改网关凭据",
+        "description": "改了云端 token 后会自动重连，不需要重启。token 失效的表现是日志里出现「云端拒绝连接 rc=5」。",
+        "data": {
+          "host": "网关地址",
+          "port": "MQTT 端口",
+          "host_sn": "网关序列号 host_sn",
+          "si": "设备标识 si",
+          "user_unique": "用户标识 unique",
+          "token": "云端 token（可留空）"
+        }
+      }
+    }
+  }
+}
